@@ -1,0 +1,1 @@
+Pickles are uploaded to GSC at https://console.cloud.google.com/storage/browser/247-podcast-data or access with `gsutil` at  `gs://247-podcast-data`
