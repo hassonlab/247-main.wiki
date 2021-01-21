@@ -1,14 +1,20 @@
 Welcome to the 247-main wiki!
 
-# Installation
+## Getting started
 
-**Work in progress**, not ready yet.
-
-Clone this repository with
-
+1. Install [gsutil](Cloud-Data).
+2. [Generate](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#generating-a-new-ssh-key) your SSH keys, ([check](https://docs.github.com/en/github/authenticating-to-github/checking-for-existing-ssh-keys) if have a key already), then [add the key](https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account) to your GitHub account.
+3. Clone this repository:
 ```
-git clone --recurse-submodules git@github.com:hassonlab/247-main.git
+git clone git@github.com:hassonlab/247-main.git
+```
+4. Configure your anaconda environment
+```
 cd 247-main
+module load anaconda
+conda env create -f env.yml
 ```
-
-to get all the repositories in it.
+5. Activate your environment
+```
+conda activate 247-main
+```
