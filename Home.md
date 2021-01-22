@@ -3,7 +3,7 @@ Welcome to the 247-main wiki!
 ## Getting started
 
 1. Install [gsutil](Cloud-Data).
-2. [Generate](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#generating-a-new-ssh-key) your SSH keys, ([check](https://docs.github.com/en/github/authenticating-to-github/checking-for-existing-ssh-keys) if have a key already), then [add the key](https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account) to your GitHub account.
+2. [Generate](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#generating-a-new-ssh-key) your SSH keys, ([check](https://docs.github.com/en/github/authenticating-to-github/checking-for-existing-ssh-keys) if have a key already), then [add the key](https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account) to your GitHub account. This is optional, but it saves you from having to type your password every time you do it, so I recommend setting it up at the very beginning.
 3. Clone this repository:
 ```
 cd /scratch/gpfs/$USER
