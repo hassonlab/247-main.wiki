@@ -27,9 +27,9 @@ tar xf google-cloud-sdk*.tar.gz
 google-cloud-sdk/install.sh
 ```
 
-5. Restart terminal and relogin
+5. Restart terminal and relogin. If you're using tmux, you should do `. /.bashrc` in any windows you want to access the new commands
 
-6. Authenticate your account by following the prompts
+6. Authenticate your account by following the prompts: click on the URL and submit the verification code
 
 You should see and select `eeg-247` as a project if you have access to it.
 
