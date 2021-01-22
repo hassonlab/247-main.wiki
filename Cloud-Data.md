@@ -31,7 +31,7 @@ google-cloud-sdk/install.sh
 
 6. Authenticate your account by following the prompts: click on the URL and submit the verification code
 
-You should see and select `eeg-247` as a project if you have access to it.
+If you see the `eeg-247` as a project, then select it. Otherwise type `n` to not create a new project.
 
 ```
 gcloud init
