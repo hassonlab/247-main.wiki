@@ -11,10 +11,10 @@
 * [247-encoding](https://github.com/hassonlab/247-encoding/releases/tag/whisper-paper)
   * `link-data`
   * `run-encoding` for each patient and model
-    * `LAGS := {-5000..5000..25}`, `EMB := whisper-tiny.en-encoder`, `CNXT_LEN := 1`,`LAYER_IDX := 4`, `DM := lag5k-25-all` 
-    * `LAGS := {-5000..5000..25}`, `EMB := whisper-tiny.en-decoder`, `CNXT_LEN := 1`,`LAYER_IDX := 3`, `DM := lag5k-25-all` 
-    * `LAGS := {-5000..5000..25}`, `EMB := whisper-tiny.en-decoder`, `CNXT_LEN := 1`,`LAYER_IDX := 4`, `DM := lag5k-25-all` (supplementary)
-    * `LAGS := {-5000..5000..25}`, `EMB := gpt2`, `CNXT_LEN := 1024`,`LAYER_IDX := 8`, `DM := lag5k-25-all` (supplementary)
+    * `LAGS := {-10000..10000..25}`, `EMB := whisper-tiny.en-encoder`, `ALIGN_WITH := `, `CNXT_LEN := 1`,`LAYER_IDX := 4`, `DM := lag10k-25-all`, `WR := all_folds`
+    * `LAGS := {-10000..10000..25}`, `EMB := whisper-tiny.en-decoder`, `ALIGN_WITH := `, `CNXT_LEN := 1`,`LAYER_IDX := 3`, `DM := lag10k-25-all`, `WR := all_folds`
+    * `LAGS := {-10000..10000..25}`, `EMB := whisper-tiny.en-decoder`, `ALIGN_WITH := `, `CNXT_LEN := 1`,`LAYER_IDX := 4`, `DM := lag10k-25-all`, `WR := all_folds` (supplementary)
+    * `LAGS := {-10000..10000..25}`, `EMB := gpt2`, `ALIGN_WITH := `, `CNXT_LEN := 1024`,`LAYER_IDX := 8`, `DM := lag10k-25-all`, `WR := all_folds` (supplementary)
 
 * 247-plotting [update this repo], notebooks for reproducing; link-data; aggregate significant electrode lists [enc, dec, enc/dec, prod/comp]; *paper-figures.ipynb* with bobbi brain plots; add misc statistics we mention in paper
 
