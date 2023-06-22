@@ -1,6 +1,20 @@
-* 247-pickling, dev branch + *tag*, (Makefile) link-data; create-pickle; generate-embeddings (gpt2 (12-layer version), whisper (tiny.en) enc/dec); concatenate-embeddings; all 4 subjects, all conversations
+* [247-pickling](https://github.com/hassonlab/247-pickling/releases/tag/whisper-paper)
+  * `link-data`
+  * `create-pickle` for each patient
+  * `generate-embeddings` for each patient and model
+    * `EMB_TYPE := openai/whisper-tiny.en`, `CNXT_LEN := 1`, `MDL_TYPE := en-only`, `SHUFFLE_AUDIO := none`, `SHUFFLE_WORDS := none`
+    * `EMB_TYPE := openai/whisper-tiny.en`, `CNXT_LEN := 1`, `MDL_TYPE := de-only`, `SHUFFLE_AUDIO := none`, `SHUFFLE_WORDS := none`
+    * `EMB_TYPE := gpt2`, `CNXT_LEN := 130` (30s divided by mean word length)
+    * `EMB_TYPE := gpt2`, `CNXT_LEN := 70` (Actual mean number of words for all 30s chunks. Tried this for stricter comparison but not used)
+  * `concatenate-embeddings` for each patient and model
 
-* 247-encoding, dev_whisper currently branch + *tag*. link-data; run-encoding [per subject all conversation, all electrodes, all model];
+* [247-encoding](https://github.com/hassonlab/247-encoding/releases/tag/whisper-paper)
+  * `link-data`
+  * `run-encoding` for each patient and model
+    * `LAGS := {-5000..5000..25}`, `EMB := whisper-tiny.en-encoder`, `CNXT_LEN := 1`,`LAYER_IDX := 4`, `DM := lag5k-25-all` 
+    * `LAGS := {-5000..5000..25}`, `EMB := whisper-tiny.en-decoder`, `CNXT_LEN := 1`,`LAYER_IDX := 3`, `DM := lag5k-25-all` 
+    * `LAGS := {-5000..5000..25}`, `EMB := whisper-tiny.en-decoder`, `CNXT_LEN := 1`,`LAYER_IDX := 4`, `DM := lag5k-25-all` (supplementary)
+    * `LAGS := {-5000..5000..25}`, `EMB := gpt2`, `CNXT_LEN := 1024`,`LAYER_IDX := 8`, `DM := lag5k-25-all` (supplementary)
 
 * 247-plotting [update this repo], notebooks for reproducing; link-data; aggregate significant electrode lists [enc, dec, enc/dec, prod/comp]; *paper-figures.ipynb* with bobbi brain plots; add misc statistics we mention in paper
 
