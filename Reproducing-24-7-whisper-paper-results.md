@@ -27,15 +27,11 @@ Note: For all `Makefile` commands, don't change any arguments unless specified
   * Follow along with `tfspaper_whisper.ipynb` to produce each figure and supplementary
 
 TODO:
-- clean this doc up
-- **tag git version** when final notebook reproduces current results
 - double check environment versions
 - merge dev branches in 247-encoding
+- converting preprocessing pipeline to python
 
 file directory of these:
 - electrode MNI coordinate files
 - audio files per convo
 - preprocessed ECoG, etc.
-
-TODO
-- converting preprocessing pipeline to python
