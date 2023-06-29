@@ -1,18 +1,18 @@
-Note: For all `Makefile` commands, don't change any arguments unless specified
+The following lists the repository code version and commands needed to reproduce results.
+We use `Makefile`s to consolidate shell commands and configuration that execute python programs. The configurable parameters for each command is listed at the beginning of the file. Do not change any arguments unless specified below. These three main steps need to be run sequentially.
 
 * [247-pickling](https://github.com/hassonlab/247-pickling/tree/whisper-paper-0)
-  * `link-data` (only need to run once during set-up)
-  * `create-pickle` for each patient
-  * `generate-embeddings` for each patient and model
+  * `link-data` (only need to run once for set-up)
+  * run `create-pickle` for each subject (625, 676, 7170, 798)
+  * `generate-embeddings` for each subject and model
     * `EMB_TYPE := openai/whisper-tiny.en`, `CNXT_LEN := 1`, `MDL_TYPE := en-only`
     * `EMB_TYPE := openai/whisper-tiny.en`, `CNXT_LEN := 1`, `MDL_TYPE := de-only`
     * `EMB_TYPE := gpt2`, `CNXT_LEN := 130` (30s divided by mean word length)
-    * `EMB_TYPE := gpt2`, `CNXT_LEN := 70` (Actual mean number of words for all 30s chunks. Tried this for stricter comparison but not used)
-  * `concatenate-embeddings` for each patient and model
+  * `concatenate-embeddings` for each subject and model (to aggregate embeddings from all conversation into one pickle)
 
 * [247-encoding](https://github.com/hassonlab/247-encoding/tree/whisper-paper-0)
-  * `link-data` (only need to run once during set-up)
-  * `run-encoding` for each patient and model
+  * `link-data` (only need to run once for set-up)
+  * `run-encoding` for each subject and model (will run for all electrodes)
     * `EMB := whisper-tiny.en-encoder`, `CNXT_LEN := 1`,`LAYER_IDX := 4`
     * `EMB := whisper-tiny.en-decoder`, `CNXT_LEN := 1`,`LAYER_IDX := 3`
     * `EMB := whisper-tiny.en-decoder`, `CNXT_LEN := 1`,`LAYER_IDX := 4` (for supplementary)
@@ -24,14 +24,12 @@ Note: For all `Makefile` commands, don't change any arguments unless specified
     * `LAYER_IDX := -1`, `AGGR_TYPE := ave`
   * `emb-class-layers` to create t-SNE and classifier results for all layers
     * `LAYER_IDX := $(shell seq 0 4)`, `AGGR_TYPE := ave`
-  * Follow along with `tfspaper_whisper.ipynb` to produce each figure and supplementary
+  * Follow along with `tfspaper_whisper.ipynb` to produce figures in main and supplementary
 
-TODO:
-- double check environment versions
-- merge dev branches in 247-encoding
-- converting preprocessing pipeline to python
+Main files used for analyses
+- `tfsenc_main.py`
+- `tfemb_main.py`
+- `tfspaper_whisper.ipynb`
 
-file directory of these:
-- electrode MNI coordinate files
-- audio files per convo
-- preprocessed ECoG, etc.
+Misc:
+- [`env.yml`](https://github.com/hassonlab/247-main/blob/main/env.yml)
